@@ -1,5 +1,5 @@
 {
- "key": "6cfc8c2e",
+ "key": "80beff6d",
  "stars": 17,
  "contributions": 1849,
  "repos": 34,
@@ -153,7 +153,7 @@
    "url": "https://github.com/amanhex/Ukishima",
    "text": "浮島 Ukishima — a Quickshell pill/bar shell for Hyprland",
    "fork": false,
-   "stars": 132,
+   "stars": 131,
    "language": "QML",
    "topics": [
     "dynamic-island",
