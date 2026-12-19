@@ -1,5 +1,5 @@
 {
- "key": "c03ae70c",
+ "key": "5530ede8",
  "stars": 17,
  "contributions": 1849,
  "repos": 34,
@@ -163,7 +163,8 @@
     "dynamic-island",
     "hyprland",
     "quickshell",
-    "topbar"
+    "topbar",
+    "niri"
    ]
   }
  ],
