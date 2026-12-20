@@ -17,6 +17,7 @@ permissions:
 jobs:
   metrics:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: General
         uses: lowlighter/metrics@latest
@@ -46,7 +47,7 @@ jobs:
           plugins_errors_fatal: yes
           base: ""
           config_timezone: Asia/Manila
-          config_order: repositories, notable, topics
+          config_order: repositories, notable
           plugin_repositories: yes
           plugin_repositories_pinned: 1
           plugin_repositories_featured: bry-ly/Health-Care, bry-ly/Dental-U-Care, bry-ly/dotfiles, bry-ly/APlus-QuizSystem
@@ -54,9 +55,6 @@ jobs:
           plugin_notable_from: all
           plugin_notable_repositories: yes
           plugin_notable_types: commit, pull_request
-          plugin_topics: yes
-          plugin_topics_mode: icons
-          plugin_topics_limit: 12
 
       - name: Activity & gists
         uses: lowlighter/metrics@latest
