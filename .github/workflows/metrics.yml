@@ -27,6 +27,8 @@ jobs:
           token: ${{ secrets.METRICS_TOKEN || github.token }}
           committer_token: ${{ github.token }}
           plugins_errors_fatal: yes
+          retries: 1
+          retries_delay: 10
           base: header, activity, community, repositories
           config_timezone: Asia/Manila
           config_order: base.header, base.activity, base.community, base.repositories, isocalendar, languages
@@ -45,6 +47,8 @@ jobs:
           token: ${{ secrets.METRICS_TOKEN || github.token }}
           committer_token: ${{ github.token }}
           plugins_errors_fatal: yes
+          retries: 1
+          retries_delay: 10
           base: ""
           config_timezone: Asia/Manila
           config_order: repositories, notable
@@ -64,6 +68,8 @@ jobs:
           token: ${{ secrets.METRICS_TOKEN || github.token }}
           committer_token: ${{ github.token }}
           plugins_errors_fatal: yes
+          retries: 1
+          retries_delay: 10
           base: ""
           config_timezone: Asia/Manila
           config_order: activity, gists
@@ -81,6 +87,8 @@ jobs:
           token: ${{ secrets.METRICS_TOKEN || github.token }}
           committer_token: ${{ github.token }}
           plugins_errors_fatal: yes
+          retries: 1
+          retries_delay: 10
           base: ""
           config_timezone: Asia/Manila
           config_order: followup, stars, fortune
