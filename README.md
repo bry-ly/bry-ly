@@ -13,11 +13,11 @@
 > *Connect: [Website](https://bryly.xyz) · [X](https://x.com/bry_ly28) · [Telegram](https://t.me/bry_lydev) · [TikTok](https://www.tiktok.com/@bry_lydev) · [Instagram](https://www.instagram.com/bry.llely/) · [Facebook](https://www.facebook.com/bryan.palay.35/) · Discord `asifwas`*
 
 [<img align="left" width="390" alt="General metrics" src="metrics/general.svg">](#)
-[<img align="right" width="390" alt="Coding habits" src="metrics/habits.svg">](#)
+[<img align="right" width="390" alt="Featured repositories and notable contributions" src="metrics/featured.svg">](#)
 [<img align="right" width="390" height="40" alt="" src="metrics/placeholder.svg">](#)
 
-[<img align="left" width="390" alt="Recent activity" src="metrics/activity.svg">](#)
-[<img align="right" width="390" alt="Achievements" src="metrics/achievements.svg">](#)
+[<img align="left" width="390" alt="Recent activity and gists" src="metrics/activity.svg">](#)
+[<img align="right" width="390" alt="Pull requests, stars, and fortune" src="metrics/community.svg">](#)
 
 [<img width="100%" height="1" alt="" src="metrics/placeholder.svg">](#)
 

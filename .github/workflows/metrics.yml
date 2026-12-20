@@ -19,22 +19,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: General
-        if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
         with:
           filename: metrics/general.svg
           user: bry-ly
           token: ${{ secrets.METRICS_TOKEN || github.token }}
           committer_token: ${{ github.token }}
-          base: header
+          plugins_errors_fatal: yes
+          base: header, activity, community, repositories
           config_timezone: Asia/Manila
-          config_order: base.header, isocalendar, languages, notable, topics
+          config_order: base.header, base.activity, base.community, base.repositories, isocalendar, languages
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
           plugin_languages: yes
-          plugin_languages_sections: most-used, recently-used
+          plugin_languages_sections: most-used
           plugin_languages_details: bytes-size, percentage
           plugin_languages_limit: 6
+
+      - name: Featured & notable
+        uses: lowlighter/metrics@latest
+        with:
+          filename: metrics/featured.svg
+          user: bry-ly
+          token: ${{ secrets.METRICS_TOKEN || github.token }}
+          committer_token: ${{ github.token }}
+          plugins_errors_fatal: yes
+          base: ""
+          config_timezone: Asia/Manila
+          config_order: repositories, notable, topics
+          plugin_repositories: yes
+          plugin_repositories_pinned: 1
+          plugin_repositories_featured: bry-ly/Health-Care, bry-ly/Dental-U-Care, bry-ly/dotfiles, bry-ly/APlus-QuizSystem
           plugin_notable: yes
           plugin_notable_from: all
           plugin_notable_repositories: yes
@@ -43,53 +58,36 @@ jobs:
           plugin_topics_mode: icons
           plugin_topics_limit: 12
 
-      - name: Coding habits
-        if: ${{ success() || failure() }}
-        uses: lowlighter/metrics@latest
-        with:
-          filename: metrics/habits.svg
-          user: bry-ly
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
-          committer_token: ${{ github.token }}
-          base: ""
-          config_timezone: Asia/Manila
-          plugin_habits: yes
-          plugin_habits_from: 200
-          plugin_habits_days: 14
-          plugin_habits_facts: yes
-          plugin_habits_charts: yes
-          plugin_habits_charts_type: classic
-
-      - name: Activity & follow-up
-        if: ${{ success() || failure() }}
+      - name: Activity & gists
         uses: lowlighter/metrics@latest
         with:
           filename: metrics/activity.svg
           user: bry-ly
           token: ${{ secrets.METRICS_TOKEN || github.token }}
           committer_token: ${{ github.token }}
+          plugins_errors_fatal: yes
           base: ""
           config_timezone: Asia/Manila
-          config_order: activity, followup
+          config_order: activity, gists
           plugin_activity: yes
           plugin_activity_limit: 5
-          plugin_activity_days: 30
-          plugin_activity_filter: pr, issue, push, create
-          plugin_followup: yes
-          plugin_followup_sections: repositories, user
+          plugin_activity_days: 90
+          plugin_activity_filter: pr, issue, create, release, star, fork
+          plugin_gists: yes
 
-      - name: Achievements
-        if: ${{ success() || failure() }}
+      - name: Follow-up & stars
         uses: lowlighter/metrics@latest
         with:
-          filename: metrics/achievements.svg
+          filename: metrics/community.svg
           user: bry-ly
           token: ${{ secrets.METRICS_TOKEN || github.token }}
           committer_token: ${{ github.token }}
+          plugins_errors_fatal: yes
           base: ""
           config_timezone: Asia/Manila
-          config_order: achievements, fortune
-          plugin_achievements: yes
-          plugin_achievements_display: compact
-          plugin_achievements_threshold: C
+          config_order: followup, stars, fortune
+          plugin_followup: yes
+          plugin_followup_sections: user
+          plugin_stars: yes
+          plugin_stars_limit: 4
           plugin_fortune: yes
