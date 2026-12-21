@@ -62,7 +62,7 @@ jobs:
           plugin_notable_repositories: yes
           plugin_notable_types: commit, pull_request
 
-      - name: Activity & gists
+      - name: Calendar & gists
         if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
         with:
@@ -75,11 +75,9 @@ jobs:
           retries_delay: 10
           base: ""
           config_timezone: Asia/Manila
-          config_order: activity, gists
-          plugin_activity: yes
-          plugin_activity_limit: 5
-          plugin_activity_days: 90
-          plugin_activity_filter: pr, issue, create, release, star, fork
+          config_order: calendar, gists
+          plugin_calendar: yes
+          plugin_calendar_limit: 2
           plugin_gists: yes
 
       - name: Follow-up & stars
