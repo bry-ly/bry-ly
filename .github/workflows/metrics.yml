@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: General
+        if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
         with:
           filename: metrics/general.svg
@@ -40,6 +41,7 @@ jobs:
           plugin_languages_limit: 6
 
       - name: Featured & notable
+        if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
         with:
           filename: metrics/featured.svg
@@ -53,14 +55,15 @@ jobs:
           config_timezone: Asia/Manila
           config_order: repositories, notable
           plugin_repositories: yes
-          plugin_repositories_pinned: 1
-          plugin_repositories_featured: bry-ly/Health-Care, bry-ly/Dental-U-Care, bry-ly/dotfiles, bry-ly/APlus-QuizSystem
+          plugin_repositories_pinned: 4
+          plugin_repositories_starred: 2
           plugin_notable: yes
           plugin_notable_from: all
           plugin_notable_repositories: yes
           plugin_notable_types: commit, pull_request
 
       - name: Activity & gists
+        if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
         with:
           filename: metrics/activity.svg
@@ -80,6 +83,7 @@ jobs:
           plugin_gists: yes
 
       - name: Follow-up & stars
+        if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
         with:
           filename: metrics/community.svg
