@@ -62,11 +62,11 @@ jobs:
           plugin_notable_repositories: yes
           plugin_notable_types: commit, pull_request
 
-      - name: Calendar & gists
+      - name: Calendar
         if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
         with:
-          filename: metrics/activity.svg
+          filename: metrics/calendar.svg
           user: bry-ly
           token: ${{ secrets.METRICS_TOKEN || github.token }}
           committer_token: ${{ github.token }}
@@ -75,16 +75,15 @@ jobs:
           retries_delay: 10
           base: ""
           config_timezone: Asia/Manila
-          config_order: calendar, gists
+          config_order: calendar
           plugin_calendar: yes
           plugin_calendar_limit: 2
-          plugin_gists: yes
 
-      - name: Follow-up & stars
+      - name: Fortune
         if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
         with:
-          filename: metrics/community.svg
+          filename: metrics/fortune.svg
           user: bry-ly
           token: ${{ secrets.METRICS_TOKEN || github.token }}
           committer_token: ${{ github.token }}
@@ -93,9 +92,10 @@ jobs:
           retries_delay: 10
           base: ""
           config_timezone: Asia/Manila
-          config_order: followup, stars, fortune
-          plugin_followup: yes
-          plugin_followup_sections: user
-          plugin_stars: yes
-          plugin_stars_limit: 4
+          config_order: fortune
           plugin_fortune: yes
+          extras_css: |
+            h2.field, .field {
+              justify-content: center;
+              padding-left: 0 !important;
+            }

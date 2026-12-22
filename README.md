@@ -7,11 +7,13 @@
 
 [<img align="left" width="390" alt="General metrics" src="metrics/general.svg">](#)
 [<img align="right" width="390" alt="Featured repositories and notable contributions" src="metrics/featured.svg">](#)
-[<img align="right" width="390" height="40" alt="" src="metrics/placeholder.svg">](#)
-
-[<img align="left" width="390" alt="Recent activity and gists" src="metrics/activity.svg">](#)
-[<img align="right" width="390" alt="Pull requests, stars, and fortune" src="metrics/community.svg">](#)
+[<img align="right" width="390" height="24" alt="" src="metrics/placeholder.svg">](#)
+[<img align="right" width="390" alt="Contributions calendar" src="metrics/calendar.svg">](#)
 
 [<img width="100%" height="1" alt="" src="metrics/placeholder.svg">](#)
+
+<p align="center">
+  <a href="#"><img width="390" alt="Fortune" src="metrics/fortune.svg"></a>
+</p>
 
 <sub>These infographics were generated using [lowlighter/metrics](https://github.com/lowlighter/metrics)</sub>
